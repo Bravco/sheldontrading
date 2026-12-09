@@ -116,10 +116,18 @@
             featured: true
         },
         {
+            title: "IQ Capital",
+            accent: "#d0eed4",
+            code: "ANDREW",
+            discount: 80,
+            image: "/images/firms/iq.webp",
+            to: "https://checkout.iqcapital.io/products?aff=andrew"
+        },
+        {
             title: "Topstep",
             accent: isLight.value ? "#000000" : "#ffffff",
             code: "ANDREWTRADESNQ",
-            discount: 15,
+            discount: 50,
             image: "/images/firms/topstep.webp",
             to: "https://dashboard.topstep.com/"
         },
