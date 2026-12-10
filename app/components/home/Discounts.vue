@@ -156,6 +156,14 @@
             to: "https://e8markets.com/d/ANDREW5"
         },
         {
+            title: "Horizon",
+            accent: "#1e55ed",
+            code: "ANDREW",
+            discount: 5,
+            image: "/images/firms/horizon.webp",
+            to: "https://join.horizon.trade/andrew"
+        },
+        {
             title: "Breakout",
             accent: "#0b73a8",
             code: "ANDREW",
