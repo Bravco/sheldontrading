@@ -98,15 +98,6 @@
             featured: true
         },
         {
-            title: "Tradeify",
-            accent: "#10fa57",
-            code: "ANDREW",
-            discount: 30,
-            image: "/images/firms/tradeify.webp",
-            to: "https://tradeify.co/?ref=ANDREW",
-            featured: true
-        },
-        {
             title: "Vest",
             accent: "#00d98e",
             code: "ANDREW",
@@ -114,6 +105,14 @@
             image: "/images/firms/vest.webp",
             to: "https://next.vestmarkets.com/r/andrew",
             featured: true
+        },
+        {
+            title: "Tradeify",
+            accent: "#10fa57",
+            code: "ANDREW",
+            discount: 30,
+            image: "/images/firms/tradeify.webp",
+            to: "https://tradeify.co/?ref=ANDREW"
         },
         {
             title: "IQ Capital",

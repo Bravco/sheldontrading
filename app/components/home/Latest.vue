@@ -8,10 +8,10 @@
             description: 'text-left mt-2 text-sm sm:text-md lg:text-sm text-muted'
         }"
     >
-        <UBlogPosts v-if="latest" orientation="vertical" class="lg:gap-y-4 gap-4">
+        <UBlogPosts v-if="posts.length" orientation="vertical" class="lg:gap-y-4 gap-4">
             <UBlogPost
-                v-for="(post, index) in latest"
-                :key="index"
+                v-for="post in posts"
+                :key="post.path"
                 orientation="horizontal"
                 variant="naked"
                 :to="post.path"
@@ -37,19 +37,52 @@
                 </template>
             </UBlogPost>
         </UBlogPosts>
+
+        <div v-if="nextCount > 0" class="flex justify-start">
+            <UButton
+                :label="`Load ${nextCount} more`"
+                color="neutral"
+                variant="outline"
+                trailing-icon="i-lucide-chevron-down"
+                :loading="status === 'pending'"
+                @click="loadMore"
+            />
+        </div>
     </UPageSection>
 </template>
 
 <script lang="ts" setup>
-    const { data: latest } = await useAsyncData("latest", async () => {
-        const [blog, strategies] = await Promise.all([
-            queryCollection("blog").order("date", "DESC").limit(3).all(),
-            queryCollection("strategies").order("date", "DESC").limit(3).all()
-        ]);
+    const PAGE_SIZE = 3;
+    const limit = ref(PAGE_SIZE);
 
-        return [...blog, ...strategies].sort((a, b) =>
-            new Date(b.date as string).getTime() - 
-            new Date(a.date as string).getTime()
-        ).slice(0, 3);
-    });
+    const { data, status } = await useAsyncData(
+        "latest",
+        async () => {
+            const [blog, strategies, blogCount, strategiesCount] = await Promise.all([
+                queryCollection("blog").order("date", "DESC").limit(limit.value).all(),
+                queryCollection("strategies").order("date", "DESC").limit(limit.value).all(),
+                queryCollection("blog").count(),
+                queryCollection("strategies").count()
+            ]);
+
+            const merged = [...blog, ...strategies].sort((a, b) =>
+                new Date(b.date as string).getTime() -
+                new Date(a.date as string).getTime()
+            );
+
+            return {
+                posts: merged.slice(0, limit.value),
+                total: blogCount + strategiesCount
+            };
+        },
+        { watch: [limit] }
+    );
+
+    const posts = computed(() => data.value?.posts ?? []);
+    const remaining = computed(() => (data.value?.total ?? 0) - posts.value.length);
+    const nextCount = computed(() => Math.min(PAGE_SIZE, remaining.value));
+
+    function loadMore() {
+        limit.value += PAGE_SIZE;
+    }
 </script>
