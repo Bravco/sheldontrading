@@ -134,7 +134,7 @@
             title: "FundedNext",
             accent: "#6d5ecd",
             code: "ANDREW",
-            discount: 55,
+            discount: 47,
             image: "/images/firms/fundednext.webp",
             to: "https://fundednext.com/?fpr=ANDREW"
         },
